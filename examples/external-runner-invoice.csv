@@ -1,0 +1,5 @@
+Invoice Date,Service,Description,Client,Minutes,Rate per Minute,Total Cost
+2026-11-30,BuildJet Runners,Ubuntu 4-core runners for acme-corp/api,acme-corp,450,0.012,5.40
+2026-11-30,BuildJet Runners,Ubuntu 4-core runners for acme-corp/web,acme-corp,180,0.012,2.16
+2026-11-30,BuildJet Runners,Ubuntu 8-core runners for globex-inc/platform,globex-inc,890,0.018,16.02
+2026-11-30,BuildJet Runners,Ubuntu 4-core runners for globex-inc/analytics,globex-inc,320,0.012,3.84

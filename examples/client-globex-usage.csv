@@ -1,0 +1,19 @@
+Date,Product,SKU,Unit Type,Quantity,Price Per Unit,Repository,Workflow,Job,Runner Type,OS
+2026-11-01,Actions,Compute - UBUNTU,minute,234,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-01,Actions,Compute - UBUNTU,minute,112,0.008,globex-inc/platform,.github/workflows/lint.yml,lint,hosted,Linux
+2026-11-02,Actions,Compute - UBUNTU,minute,267,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-02,Actions,Compute - UBUNTU,minute,98,0.008,globex-inc/platform,.github/workflows/lint.yml,lint,hosted,Linux
+2026-11-03,Actions,Compute - UBUNTU,minute,189,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-03,Actions,Compute - UBUNTU,minute,145,0.008,globex-inc/analytics,.github/workflows/etl.yml,extract,hosted,Linux
+2026-11-04,Actions,Compute - UBUNTU,minute,298,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-04,Actions,Compute - UBUNTU,minute,167,0.008,globex-inc/analytics,.github/workflows/etl.yml,extract,hosted,Linux
+2026-11-05,Actions,Compute - UBUNTU,minute,221,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-05,Actions,Compute - UBUNTU,minute,134,0.008,globex-inc/analytics,.github/workflows/etl.yml,extract,hosted,Linux
+2026-11-06,Actions,Compute - UBUNTU,minute,254,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-07,Actions,Compute - UBUNTU,minute,312,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-07,Actions,Compute - UBUNTU,minute,178,0.008,globex-inc/analytics,.github/workflows/etl.yml,extract,hosted,Linux
+2026-11-08,Actions,Compute - UBUNTU,minute,289,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-08,Actions,Compute - UBUNTU,minute,145,0.008,globex-inc/analytics,.github/workflows/etl.yml,extract,hosted,Linux
+2026-11-09,Actions,Compute - UBUNTU,minute,267,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-10,Actions,Compute - UBUNTU,minute,298,0.008,globex-inc/platform,.github/workflows/test.yml,test,hosted,Linux
+2026-11-10,Actions,Compute - UBUNTU,minute,189,0.008,globex-inc/analytics,.github/workflows/etl.yml,extract,hosted,Linux

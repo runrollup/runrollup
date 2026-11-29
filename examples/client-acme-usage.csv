@@ -1,0 +1,18 @@
+Date,Product,SKU,Unit Type,Quantity,Price Per Unit,Repository,Workflow,Job,Runner Type,OS
+2026-11-01,Actions,Compute - UBUNTU,minute,145,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-01,Actions,Compute - UBUNTU,minute,89,0.008,acme-corp/api,.github/workflows/deploy.yml,build,hosted,Linux
+2026-11-02,Actions,Compute - UBUNTU,minute,152,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-03,Actions,Compute - UBUNTU,minute,98,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-03,Actions,Compute - UBUNTU,minute,45,0.008,acme-corp/web,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-04,Actions,Compute - UBUNTU,minute,167,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-04,Actions,Compute - UBUNTU,minute,78,0.008,acme-corp/web,.github/workflows/deploy.yml,build,hosted,Linux
+2026-11-05,Actions,Compute - UBUNTU,minute,134,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-05,Actions,Compute - UBUNTU,minute,56,0.008,acme-corp/web,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-06,Actions,Compute - MACOS,minute,34,0.08,acme-corp/mobile,.github/workflows/ios-build.yml,build,hosted,macOS
+2026-11-07,Actions,Compute - UBUNTU,minute,189,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-07,Actions,Compute - MACOS,minute,42,0.08,acme-corp/mobile,.github/workflows/ios-build.yml,build,hosted,macOS
+2026-11-08,Actions,Compute - UBUNTU,minute,145,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-08,Actions,Compute - UBUNTU,minute,67,0.008,acme-corp/web,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-09,Actions,Compute - UBUNTU,minute,201,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-10,Actions,Compute - UBUNTU,minute,156,0.008,acme-corp/api,.github/workflows/ci.yml,test,hosted,Linux
+2026-11-10,Actions,Compute - MACOS,minute,38,0.08,acme-corp/mobile,.github/workflows/ios-build.yml,build,hosted,macOS

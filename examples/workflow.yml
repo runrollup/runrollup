@@ -1,0 +1,81 @@
+name: Monthly CI Cost Allocation
+
+# Example GitHub Actions workflow showing scheduled usage export
+# and RunRollup CLI allocation
+
+on:
+  schedule:
+    # Run on the 1st of each month at 00:00 UTC
+    - cron: '0 0 1 * *'
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  allocate-costs:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Export usage for Client A
+        env:
+          GH_TOKEN: ${{ secrets.CLIENT_A_GITHUB_TOKEN }}
+        run: |
+          # Requires a GitHub token with billing:read scope for Client A org
+          gh api /orgs/client-a/settings/billing/actions \
+            --jq '.usage[] | [.date, "Actions", .sku, "minute", .quantity, .price_per_unit, .repository, .workflow, .job, .runner_type, .os] | @csv' \
+            > client-a-usage.csv
+          
+          # Add CSV header
+          echo "Date,Product,SKU,Unit Type,Quantity,Price Per Unit,Repository,Workflow,Job,Runner Type,OS" | cat - client-a-usage.csv > temp && mv temp client-a-usage.csv
+      
+      - name: Export usage for Client B
+        env:
+          GH_TOKEN: ${{ secrets.CLIENT_B_GITHUB_TOKEN }}
+        run: |
+          gh api /orgs/client-b/settings/billing/actions \
+            --jq '.usage[] | [.date, "Actions", .sku, "minute", .quantity, .price_per_unit, .repository, .workflow, .job, .runner_type, .os] | @csv' \
+            > client-b-usage.csv
+          
+          echo "Date,Product,SKU,Unit Type,Quantity,Price Per Unit,Repository,Workflow,Job,Runner Type,OS" | cat - client-b-usage.csv > temp && mv temp client-b-usage.csv
+      
+      - name: Download external runner invoice
+        # This is a placeholder — adapt to your vendor's API or manual download
+        run: |
+          # Example: fetch from S3, download via API, or use manually uploaded artifact
+          # For this example, assume it's committed to the repo as a template
+          cp examples/external-runner-invoice.csv ./runner-invoice.csv || touch runner-invoice.csv
+      
+      - name: Run RunRollup CLI
+        run: |
+          python3 cli/runrollup.py \
+            --usage client-a-usage.csv client-b-usage.csv \
+            --runner-invoice runner-invoice.csv \
+            --plan team \
+            --output allocation-report.csv
+      
+      - name: Upload allocation pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-cost-allocation-${{ github.run_number }}
+          path: |
+            allocation-report.csv
+            allocation-report.md
+          retention-days: 90
+      
+      - name: Post summary to PR or issue (optional)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          cat allocation-report.md >> $GITHUB_STEP_SUMMARY
+
+# Notes:
+# 1. Store GitHub tokens for each client org as repository secrets (CLIENT_A_GITHUB_TOKEN, etc.)
+# 2. Tokens must have `billing:read` scope
+# 3. Adjust the `gh api` endpoints to match your GitHub plan (org vs enterprise)
+# 4. External runner invoice fetching is vendor-specific; adapt as needed
+# 5. All processing runs in GitHub Actions — no data leaves your control
